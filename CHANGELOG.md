@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   release PR must move the Containerfile's `version` label before its merge is
   tagged; it reads 1.0.2, the current release, so nothing changes today.
 
+### Fixed
+
+- `.sdlc/bin/sdlc` is sdlc's current bootstrap again: cosign comes from Red Hat's hardened image on registry.access.redhat.com, never ghcr.io (a2130).
+
 ## [1.0.2] - 2026-11-10
 
 ### Fixed
