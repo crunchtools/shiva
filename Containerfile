@@ -21,7 +21,9 @@ RUN uv export --frozen --no-dev --no-emit-project \
 
 # Hummingbird FIPS builder bug: rpm can't verify ML-DSA-87+Ed448 package signatures
 # under the FIPS policy, so dnf runs on the non-FIPS builder (gpgcheck still on) and
-# only the files of the packages it adds are copied into the FIPS image. Revert when fixed.
+# only the files of the packages it adds are copied into the FIPS image. The grep keeps
+# the non-FIPS crypto-policy and OpenSSL config out, so the FIPS image keeps its own.
+# Revert when fixed.
 FROM quay.io/hummingbird/python:3.14-builder AS pkgs
 USER 0
 RUN rpm -qa | sort > /tmp/before && \
